@@ -5,6 +5,7 @@ import { drawOpening, growth, impactTime } from './intro.js';
 const canvas = document.querySelector('canvas');
 const context = canvas.getContext('2d', { alpha: false });
 const title = document.querySelector('.title');
+const stage = document.querySelector('.stage');
 const width = canvas.width;
 const height = canvas.height;
 const duration = 14;
@@ -24,6 +25,7 @@ function ease(start, end, value) {
 
 const params = new URLSearchParams(location.search);
 const sky = createSky(width, height, params.get('sky'));
+stage.dataset.sky = sky.active;
 
 const stars = Array.from({ length: 980 }, () => ({
     x: random() * width, y: random() * height, phase: random() * fullTurn,
@@ -81,7 +83,9 @@ function render(time, scatter = 0, turn = 0, delta = 1) {
     const baseY = 1003 - 66 * camera;
     const treeHeight = 612;
     const rotation = time * .21 + turn;
-    const ignition = ease(5.9, 6.65, time) * (1 - scatter);
+    const entry = growth[sky.active];
+    const delay = entry.delay ?? 0;
+    const ignition = ease(5.9 + delay, 6.65 + delay, time) * (1 - scatter);
     context.globalAlpha = 1;
     context.globalCompositeOperation = 'source-over';
     sky.draw(context, time, delta);
@@ -93,9 +97,8 @@ function render(time, scatter = 0, turn = 0, delta = 1) {
         context.fillRect(star.x, star.y, star.size, star.size);
     }
 
-    const { ground, ribbon } = sky.palette;
-    const entry = growth[sky.active];
-    const expansion = ease(impactTime, 3.35, time);
+    const { ground, ribbon, particles = colors } = sky.palette;
+    const expansion = ease(impactTime + delay, 3.35 + delay, time);
     const wave = (Math.max(0, time - impactTime) * 145) % 510;
     for (const particle of floor) {
         const radius = particle.radius * (.09 + .91 * expansion);
@@ -114,7 +117,7 @@ function render(time, scatter = 0, turn = 0, delta = 1) {
 
     for (let index = 0; index < tree.length; index++) {
         const particle = tree[index];
-        const birth = impactTime + .34 + particle.level * 3.42;
+        const birth = impactTime + delay + .34 + particle.level * 3.42;
         const rise = ease(birth, birth + 1.45, time);
         if (!rise) continue;
         const angle = particle.angle + rotation + (1 - rise) * entry.twist + scatter * 1.45;
@@ -129,7 +132,7 @@ function render(time, scatter = 0, turn = 0, delta = 1) {
         const y = baseY + (depth * radius * .25 - lift) * scale;
         const flicker = .72 + .28 * Math.sin(particle.phase + time * 3);
         context.globalAlpha = particle.light * flicker * rise * (.75 + .25 * depth);
-        context.fillStyle = colors[particle.tint];
+        context.fillStyle = particles[particle.tint];
         context.fillRect(x, y, particle.size * scale, particle.size * scale);
         if (index % 211 === 0) {
             drawSpark(x, y, 11 + 9 * flicker, .62 * rise * flicker);
@@ -141,7 +144,7 @@ function render(time, scatter = 0, turn = 0, delta = 1) {
         context.fillStyle = ribbon[strand];
         for (let index = 0; index < steps; index++) {
             const level = .045 + .88 * index / steps;
-            const birth = impactTime + .48 + level * 3.37;
+            const birth = impactTime + delay + .48 + level * 3.37;
             const appear = ease(birth, birth + .5, time);
             if (!appear) continue;
             const angle = level * fullTurn * 7.5 + rotation + strand * .62;
@@ -173,21 +176,21 @@ function render(time, scatter = 0, turn = 0, delta = 1) {
         const flash = Math.exp(-(((time - 6.65) / .46) ** 2));
         drawSpark(centerX, top, 58 + flash * 51, ignition);
         for (const particle of bursts) {
-            const launch = 6.63 + particle.delay;
+            const launch = 6.63 + delay + particle.delay;
             const progress = ease(launch, launch + 3, time);
             const fade = progress * (1 - ease(8, 11, time));
             if (!fade) continue;
             const x = centerX + Math.cos(particle.angle) * particle.distance * progress;
             const y = top + 145 + (Math.sin(particle.angle) * particle.distance * .45 + particle.drop) * progress;
             context.globalAlpha = .72 * fade;
-            context.fillStyle = colors[particle.tint];
+            context.fillStyle = particles[particle.tint];
             context.fillRect(x, y, particle.size, particle.size);
         }
     }
 
     context.globalAlpha = 1;
     context.globalCompositeOperation = 'source-over';
-    const reveal = ease(7.65, 8.9, time);
+    const reveal = ease(7.65 + delay, 8.9 + delay, time);
     title.style.opacity = reveal * (1 - scatter);
     updatePhotos({ time, rotation, centerX, baseY, treeHeight, zoom, scatter, width, height });
     title.style.transform = `translateY(${(1 - reveal) * 18}px)`;
@@ -240,6 +243,7 @@ if (params.has('t')) {
         galaxy: '星臂旋拢 · 银河化成树',
         aurora: '光幕落下 · 极光织成树',
         meteors: '流星接连落地 · 星尘聚成树',
+        rose: '心形星尘落下 · 粉金光带聚成树',
     };
 
     function replayOpening() {
@@ -252,6 +256,7 @@ if (params.has('t')) {
     replayButton.addEventListener('click', replayOpening);
     effects.addEventListener('change', event => {
         sky.select(event.target.value);
+        stage.dataset.sky = sky.active;
         replayOpening();
     });
 

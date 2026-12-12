@@ -183,11 +183,46 @@ function drawMeteorShower(context, time, x, y, palette) {
     }
 }
 
+const heartParticles = Array.from({ length: 560 }, (_, index) => {
+    const angle = index * Math.PI * 2 / 560;
+    const x = 16 * Math.sin(angle) ** 3;
+    const y = 13 * Math.cos(angle) - 5 * Math.cos(2 * angle) - 2 * Math.cos(3 * angle) - Math.cos(4 * angle);
+    return {
+        x, y,
+        drift: Math.sin(index * 31) * 18,
+        depth: Math.sin(index * 11.2),
+    };
+});
+
+function drawRoseHeart(context, time, x, y, [core, edge]) {
+    const growth = unit((time - .12) / 1.1);
+    const fall = unit((time - 1.37) / 1.36);
+    const scale = (8 + 13 * growth) * (1 - .77 * fall);
+    const centerY = y - 501 * (1 - fall ** 1.36);
+    const fade = 1 - fall ** 3;
+    const pulse = 1 + .018 * Math.sin(time * 8);
+
+    for (let index = 0; index < heartParticles.length * growth; index++) {
+        const point = heartParticles[index];
+        const px = x + point.x * scale * pulse + point.drift * (1 + fall * 2);
+        const py = centerY - point.y * scale + point.depth * 19 * (1 + fall * 3);
+        const gleam = .48 + .5 * Math.sin(time * 4.4 + index * 2) ** 2;
+        context.globalAlpha = fade * gleam * (.32 + .5 * (point.depth + 1) / 2);
+        context.fillStyle = index % 4 ? edge : core;
+        const size = 1.2 + (index % 12) / 7;
+        context.fillRect(px, py, size, size);
+        if (index % 43 === 0) flare(context, px, py, 14 + gleam * 15, core, fade * gleam * .8);
+    }
+    const light = unit((time - 2.27) / .4) * (1 - unit((time - 2.75) / .47));
+    if (light > 0) flare(context, x, y, 145, edge, light * .67);
+}
+
 const openings = {
     stars: drawConstellation,
     galaxy: drawGalaxy,
     aurora: drawAuroraDescent,
     meteors: drawMeteorShower,
+    rose: drawRoseHeart,
 };
 
 // Horizontal spread and rotation at the start of the climb. All presets reach the same tree shape.
@@ -196,6 +231,7 @@ export const growth = {
     galaxy: { radius: 1.58, twist: 7.2, sway: 0 },
     aurora: { radius: .43, twist: 1.55, sway: 95 },
     meteors: { radius: .15, twist: 4.2, sway: 0 },
+    rose: { radius: .59, twist: 3.7, sway: 42, delay: .56 },
 };
 
 export function drawOpening(context, effect, time, x, y, palette) {

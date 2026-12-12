@@ -3,6 +3,11 @@ const palettes = {
     galaxy: { ground: ['#748cf0', '#d78fce'], ribbon: ['#ffceeb', '#a9ccff'] },
     aurora: { ground: ['#9f75fe', '#e29ee9'], ribbon: ['#fbd0ff', '#91f9df'] },
     meteors: { ground: ['#68afd6', '#f3b88b'], ribbon: ['#ffdbba', '#a4eaff'] },
+    rose: {
+        ground: ['#d26a9b', '#edaf83'],
+        ribbon: ['#ffd9e5', '#ff9fc9'],
+        particles: ['#ffe1d4', '#ffc4ca', '#eba9ff', '#ff8bbc', '#fff4ef', '#ffd2ab'],
+    },
 };
 
 const backdrops = {
@@ -10,6 +15,7 @@ const backdrops = {
     galaxy: ['#040613', [725, 455, 670, '#231a51'], [230, 800, 580, '#301341']],
     aurora: ['#090717', [500, 395, 710, '#211347'], [920, 760, 480, '#261237']],
     meteors: ['#040913', [777, 390, 730, '#10344d'], [200, 880, 530, '#242039']],
+    rose: ['#110815', [515, 510, 710, '#421934'], [880, 285, 540, '#2e123a'], [260, 870, 580, '#351b2e']],
 };
 
 function makeSurface(width, height) {
