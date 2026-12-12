@@ -14,7 +14,11 @@
       <div id="photo-layer" aria-label="树上的照片"></div>
       <video id="camera-preview" autoplay muted playsinline hidden aria-label="摄像头预览"></video>
       <div class="title">
-        <h1 lang="en">Merry Christmas</h1>
+        <h1 class="greeting" lang="en">
+          <span class="greeting-ink">Merry Christmas</span>
+          <span class="greeting-spark" aria-hidden="true"></span>
+          <span class="greeting-flourish" aria-hidden="true"></span>
+        </h1>
         <p class="wish">愿每一份惦念，都有回响。</p>
       </div>
     </section>
@@ -33,6 +37,7 @@
       <input id="photo-files" type="file" accept="image/*" multiple hidden>
       <button id="clear-photos" type="button" hidden>清空照片</button>
       <button id="replay-opening" type="button">重播开场</button>
+      <a class="download-html" href="starlight.html" download="星光成树.html">下载 HTML</a>
     </nav>
     <p id="status" role="status">握拳聚成树 · 张开散成星云 · 捏合看照片</p>
   </main>

@@ -4,6 +4,12 @@
 
 [打开网页版](https://kkk-bot.github.io/starlight-christmas-tree/)
 
+## 下载分享
+
+[下载单文件 HTML](https://kkk-bot.github.io/starlight-christmas-tree/starlight.html)。也可以从网页版点击「下载 HTML」。用 Chrome 或 Edge 打开下载的文件，五款动画、字体和照片功能可离线使用。摄像头手势需要联网加载 MediaPipe，并获得浏览器授权。
+
+修改源文件后，安装 esbuild 再用 `python3 tools/export_html.py starlight.html` 重新生成下载版。
+
 ## 本地运行
 
 在项目目录执行：
@@ -30,3 +36,5 @@ python3 -m http.server 8000
 ## 来源与许可
 
 基于 [Grand Luxury Tree](https://github.com/Timo8848/gesture-Christmas_tree-3d_with_photo) 改编，保留原项目的 [MIT 许可](LICENSE)。
+
+手写字体 Great Vibes 采用 [SIL Open Font License 1.1](assets/GreatVibes-OFL.txt)。

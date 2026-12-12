@@ -190,8 +190,14 @@ function render(time, scatter = 0, turn = 0, delta = 1) {
 
     context.globalAlpha = 1;
     context.globalCompositeOperation = 'source-over';
-    const reveal = ease(7.65 + delay, 8.9 + delay, time);
+    const reveal = ease(7.55 + delay, 7.84 + delay, time);
+    const writing = ease(7.55 + delay, 9.64 + delay, time);
+    const spark = ease(0, .12, writing) * (1 - ease(.82, 1, writing));
     title.style.opacity = reveal * (1 - scatter);
+    title.style.setProperty('--write', writing);
+    title.style.setProperty('--spark', spark);
+    title.style.setProperty('--flourish', ease(8.85 + delay, 9.92 + delay, time));
+    title.style.setProperty('--shine', `${50 + 48 * Math.sin((time - 10) * 1.15)}%`);
     updatePhotos({ time, rotation, centerX, baseY, treeHeight, zoom, scatter, width, height });
     title.style.transform = `translateY(${(1 - reveal) * 18}px)`;
 }
@@ -270,8 +276,8 @@ if (params.has('t')) {
             return;
         }
 
-        if (!['http:', 'https:'].includes(location.protocol) || !navigator.mediaDevices?.getUserMedia) {
-            status.textContent = '请通过 localhost 或 HTTPS 打开网页后开启手势';
+        if (!window.isSecureContext || !navigator.mediaDevices?.getUserMedia) {
+            status.textContent = '当前浏览器无法访问摄像头，可用 Chrome 打开 HTML 或访问在线版';
             return;
         }
 
