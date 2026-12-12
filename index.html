@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>星光成树 · 圣诞粒子动画</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="scene.js"></script>
+</head>
+<body>
+  <main>
+    <section class="stage" aria-label="星光聚成圣诞树的竖版动画">
+      <canvas width="1080" height="1440"></canvas>
+      <div id="photo-layer" aria-label="树上的照片"></div>
+      <video id="camera-preview" autoplay muted playsinline hidden aria-label="摄像头预览"></video>
+      <div class="title">
+        <p class="eyebrow">MERRY CHRISTMAS</p>
+        <h1>星光成树</h1>
+        <p class="wish">愿每一份惦念，都有回响。</p>
+      </div>
+    </section>
+    <fieldset id="sky-effects" aria-label="天空特效">
+      <label><input type="radio" name="sky" value="stars"><span>星空</span></label>
+      <label><input type="radio" name="sky" value="galaxy"><span>银河</span></label>
+      <label><input type="radio" name="sky" value="aurora" checked><span>极光</span></label>
+      <label><input type="radio" name="sky" value="meteors"><span>流星雨</span></label>
+    </fieldset>
+    <nav aria-label="粒子与照片控制">
+      <button id="camera" type="button">开启手势</button>
+      <button id="gather" type="button">聚成树</button>
+      <button id="scatter" type="button">散成星云</button>
+      <button id="choose-photos" type="button">选照片</button>
+      <input id="photo-files" type="file" accept="image/*" multiple hidden>
+      <button id="clear-photos" type="button" hidden>清空照片</button>
+      <button id="replay-opening" type="button">重播开场</button>
+    </nav>
+    <p id="status" role="status">握拳聚成树 · 张开散成星云 · 捏合看照片</p>
+  </main>
+  <dialog id="photo-dialog" aria-label="查看照片">
+    <form method="dialog"><button type="submit" aria-label="关闭照片">关闭</button></form>
+    <img alt="">
+  </dialog>
+</body>
+</html>

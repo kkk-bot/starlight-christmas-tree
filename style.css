@@ -1,0 +1,99 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  display: grid;
+  place-items: center;
+  min-height: 100svh;
+  background: #050509;
+  color: #f7e2b7;
+  font-family: system-ui, sans-serif;
+}
+main { width: min(100vw, calc((100svh - 150px) * .75), 810px); }
+.stage { position: relative; aspect-ratio: 3 / 4; overflow: hidden; background: #070711; container-type: inline-size; }
+canvas { display: block; width: 100%; height: 100%; }
+.title {
+  position: absolute;
+  inset: auto 0 6.8%;
+  text-align: center;
+  opacity: 0;
+}
+.eyebrow { margin: 0; font: 500 1.85cqw Georgia, serif; letter-spacing: .55em; }
+h1 {
+  margin: 1.8cqw 0 0;
+  font: 500 8.1cqw / 1.2 "Songti SC", "Noto Serif CJK SC", STSong, serif;
+  letter-spacing: .16em;
+  padding-left: .16em;
+  color: #ffe9be;
+}
+.wish { margin: 2cqw 0 0; font-size: 2.35cqw; letter-spacing: .25em; color: #e0cda9; }
+nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 8px; padding: 9px 0; }
+button {
+  color: #eee1c7;
+  font: 13px system-ui, sans-serif;
+  background: #15131a;
+  border: 1px solid #3b3340;
+  border-radius: 5px;
+  padding: 7px 12px;
+  cursor: pointer;
+}
+body.capture main { width: 100vw; }
+body.capture nav, body.capture #sky-effects, body.capture #status { display: none; }
+#status { margin: 0; min-height: 25px; text-align: center; font-size: 12px; color: #cebfac; }
+#camera-preview {
+  position: absolute;
+  top: 3%;
+  right: 3%;
+  width: 19%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 1px solid #9c845da0;
+  border-radius: 6px;
+  transform: scaleX(-1);
+}
+button:disabled { opacity: .58; cursor: wait; }
+
+#photo-layer { position: absolute; inset: 0; pointer-events: none; isolation: isolate; }
+#photo-layer .ornament {
+  position: absolute;
+  width: 9.5%;
+  min-width: 28px;
+  aspect-ratio: 4 / 5;
+  padding: 3px 3px 6px;
+  border: 1px solid #fff0c0;
+  border-radius: 2px;
+  background: #ead09a;
+  box-shadow: 0 0 14px #e2ae5a65;
+  pointer-events: auto;
+  transform: translate(-50%, -50%) rotate(var(--tilt)) scale(var(--photo-scale));
+}
+.ornament img { display: block; width: 100%; height: 100%; object-fit: cover; }
+#photo-dialog {
+  max-width: min(90vw, 720px);
+  max-height: 90svh;
+  border: 1px solid #bea270;
+  border-radius: 8px;
+  padding: 12px;
+  color: #eee1c7;
+  background: #12101a;
+}
+#photo-dialog::backdrop { background: #05040ade; }
+#photo-dialog form { display: flex; justify-content: end; margin-bottom: 8px; }
+#photo-dialog img { display: block; max-width: 100%; max-height: 75svh; object-fit: contain; }
+
+#sky-effects {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  padding: 3px;
+  margin: 7px auto 0;
+  min-inline-size: 0;
+  width: min(100%, 360px);
+  border: 1px solid #352a49;
+  border-radius: 7px;
+  background: #11101c;
+}
+#sky-effects label { position: relative; text-align: center; cursor: pointer; }
+#sky-effects input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+#sky-effects span { display: block; padding: 6px 2px; border-radius: 4px; font-size: 13px; color: #cbbddc; }
+#sky-effects input:checked + span { background: #483067; color: #fcf1ff; }
+#sky-effects input:focus-visible + span { outline: 2px solid #edc6ff; outline-offset: -2px; }
